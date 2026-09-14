@@ -123,15 +123,7 @@
       {%- endunless -%}
 
       {%- if display_type == 'slideshow' -%}
-        {%-
-          render 'carousel',
-          section: section,
-          blocks: product_items_arr,
-          blocks_per_slide: products_per_row_desktop,
-          blocks_per_slide_mobile: products_per_row_mobile,
-          total_blocks: product_items_arr.size,
-          total_slides: product_items_arr.size | divided_by: 2
-        -%}
+        {%- render 'carousel', section: section, blocks: product_items_arr, blocks_per_slide: products_per_row_desktop, blocks_per_slide_mobile: products_per_row_mobile, total_blocks: product_items_arr.size, total_slides: product_items_arr.size, divided_by: 2 -%}
 
       {%- else -%}
         {%- liquid
@@ -366,4 +358,24 @@
     "groups": ["aside"]
   }
 }
-{% endschema %}
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {%-
+              render 'carousel',
+              section: section,
+              blocks: product_items_arr,
+              blocks_per_slide: products_per_row_desktop,
+              blocks_per_slide_mobile: products_per_row_mobile,
+              total_blocks: product_items_arr.size,
+              total_slides: product_items_arr.size | divided_by: 2
+            -%}
+  to: "{%- render 'carousel', section: section, blocks: product_items_arr, blocks_per_slide:
+    products_per_row_desktop, blocks_per_slide_mobile: products_per_row_mobile, total_blocks:
+    product_items_arr.size, total_slides: product_items_arr.size, divided_by: 2 -%}"
+  position: 4180..4435
+{%- endcomment -%}
